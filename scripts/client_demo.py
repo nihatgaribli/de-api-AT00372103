@@ -10,7 +10,8 @@ import sys
 
 import requests
 
-BASE = os.environ.get("API_URL", "http://localhost:8000")
+# 127.0.0.1, not localhost: on Windows 'localhost' tries IPv6 first and costs ~2 s per request.
+BASE = os.environ.get("API_URL", "http://127.0.0.1:8000")
 KEY = {"X-API-Key": os.environ.get("API_KEY", "dev-key-372103")}
 
 
@@ -19,12 +20,23 @@ def show(method: str, path: str, **kw) -> requests.Response:
     took = r.headers.get("X-Process-Time-ms", "?")
     print(f"\n>>> {method} {path} {kw.get('params') or kw.get('json') or ''}".rstrip())
     print(f"<<< {r.status_code} ({took} ms)")
-    if r.content:
+    if r.content:   # one JSON object per line, so a whole run fits on one screen
         body = r.json()
-        if isinstance(body, dict) and "items" in body:   # long pages: show the head only
-            body = {**body, "items": body["items"][:3] + (["..."] if len(body["items"]) > 3 else [])}
-        print(json.dumps(body, ensure_ascii=False, indent=1)[:1500])
+        if isinstance(body, dict) and "items" in body:   # a page: metadata, then the rows
+            items = body.pop("items")
+            print("   ", dumps(body))
+            for it in items[:5]:
+                print("     ", dumps(it))
+        elif isinstance(body, list):
+            for it in body:
+                print("   ", dumps(it))
+        else:
+            print("   ", dumps(body))
     return r
+
+
+def dumps(obj) -> str:
+    return json.dumps(obj, ensure_ascii=False)
 
 
 def read() -> None:

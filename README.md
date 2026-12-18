@@ -46,3 +46,15 @@ Yazma sorğuları üçün `X-API-Key: dev-key-372103` başlığı lazımdır (`$
 | `scripts/client_demo.py` | API-ni HTTP üzərindən `requests` ilə çağırır |
 | `tests/test_api.py` | 14 test, hər biri müvəqqəti bazada işləyir |
 | `show.ps1` | ekran görüntüsü üçün `whoami`, `date` və ID ilə çıxış |
+
+## Ekran görüntüləri (`screenshots/`)
+
+| Fayl | Nə göstərir |
+|---|---|
+| `01_seed_db.png` | baza seed 372103 ilə qurulur: 5 stansiya, 2520 ölçü |
+| `02_tests_passed.png` | 14 test keçir |
+| `03_client_read.png` | GET sorğuları: filtr, səhifələmə, gündəlik statistika, sıralama |
+| `04_client_write.png` | 401 → 201 → 409 → PUT 200 (iki dəfə, yenə bir sətir) → 422 → PATCH → DELETE 204 → 404 |
+| `05_swagger_ui.jpg` | avtomatik sənədləşmə: http://localhost:8000/docs |
+
+Terminal görüntülərində `whoami`, `date` və tələbə ID-si görünür (`show.ps1`).
