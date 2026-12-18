@@ -1,0 +1,14 @@
+# The database is rebuilt by scripts/seed.py.
+data/
+
+# Secrets are never uploaded.
+.env
+*.env
+
+# Personal study notes for the oral defense
+DEFENSE_NOTES.md
+
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
